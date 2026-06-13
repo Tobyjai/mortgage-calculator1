@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>房貸試算｜安心置家</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">安心置家</a>
+      <nav>
+        <a href="index.html">首頁</a>
+        <a href="calculator.html" class="active">房貸試算</a>
+        <a href="blog-down-payment.html">部落格</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <h1>房貸試算器</h1>
+      <p>輸入房屋資訊，快速估算每月還款金額</p>
+    </div>
+
+    <div class="calculator-wrap">
+      <div class="calculator">
+        <form id="calc-form">
+          <div class="field">
+            <label for="home-price">房屋總價</label>
+            <div class="input-wrap">
+              <span class="prefix">$</span>
+              <input type="number" id="home-price" class="has-prefix" value="12000000" min="0" step="100000" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="down-payment">頭期款</label>
+            <div class="input-wrap">
+              <span class="prefix">$</span>
+              <input type="number" id="down-payment" class="has-prefix" value="2400000" min="0" step="100000" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="interest-rate">年利率</label>
+            <div class="input-wrap">
+              <input type="number" id="interest-rate" class="has-suffix" value="2.1" min="0" max="30" step="0.01" required>
+              <span class="suffix">%</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="loan-term">貸款年限</label>
+            <div class="input-wrap">
+              <input type="number" id="loan-term" class="has-suffix" value="30" min="1" max="40" step="1" required>
+              <span class="suffix">年</span>
+            </div>
+          </div>
+
+          <button type="submit">計算</button>
+        </form>
+
+        <div id="error" class="error"></div>
+
+        <div id="results" class="results">
+          <div class="monthly-payment">
+            <div class="label">每月還款</div>
+            <div class="amount" id="monthly-payment">$0</div>
+          </div>
+          <div class="breakdown">
+            <div class="breakdown-row">
+              <span class="key">貸款金額</span>
+              <span id="loan-amount">$0</span>
+            </div>
+            <div class="breakdown-row">
+              <span class="key">總利息</span>
+              <span id="total-interest">$0</span>
+            </div>
+            <div class="breakdown-row">
+              <span class="key">總還款</span>
+              <span id="total-cost">$0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 安心置家 · 僅供參考，實際貸款條件請洽詢銀行</p>
+  </footer>
+
+  <script src="calculator.js"></script>
+</body>
+</html>
